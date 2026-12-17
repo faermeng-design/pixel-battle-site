@@ -1268,7 +1268,7 @@ body.wel #snow{z-index:61}
 (function(){
 "use strict";
 // Если мини-апп открыт с самого сервера (Vercel или Render) — API на том же адресе, иначе — Render
-var API_URL = /\.vercel\.app$|\.onrender\.com$/.test(location.hostname) || window.API_SAME ? location.origin : "my-serv-production-70a21943.up.railway.app";
+var API_URL = /\.vercel\.app$|\.onrender\.com$/.test(location.hostname) || window.API_SAME ? location.origin : "https://my-serv-production-70a21943.up.railway.app";
 var OWNER_ID = "8512557198", TG_CHANNEL = "https://t.me/telegyoumod", TIKTOK_URL = "";
 var SIZE = 500, MAX = 10, REGEN = 60000;
 function setCfg(c){ if (!c || !(c.charges > 0)) return; REGEN = c.regen || REGEN; if (c.charges === MAX) return; MAX = c.charges; var pp = document.getElementById("pips"); if (pp) { pp.textContent = ""; for (var k = 0; k < MAX; k++) pp.appendChild(document.createElement("i")); } }
