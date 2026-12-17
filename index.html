@@ -36,7 +36,7 @@ try { if (TGW) {
 })();
 var TGU = (TGW && TGW.initDataUnsafe && TGW.initDataUnsafe.user) || {};
 var ME = {id: String(TGU.id || ""), name: [TGU.first_name, TGU.last_name].filter(Boolean).join(" ") || "Игрок", user: TGU.username || "", photo: TGU.photo_url || ""};
-var API_URL = /\.vercel\.app$|\.onrender\.com$/.test(location.hostname) || window.API_SAME ? location.origin : "https://my-serv-693x.onrender.com";
+var API_URL = window.API_SAME ? location.origin : "https://my-serv-production-70a21943.up.railway.app";
 var LIVE = {online: 0, stars: 0, sent: 0, pend: 0, ogReady: function(){}, evSet: function(){}};
 LIVE.api = function(path, body){
   body = body || {}; body.initData = (TGW && TGW.initData) || "";
