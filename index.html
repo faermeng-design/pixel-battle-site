@@ -988,7 +988,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 #cdev2 .evl div{flex:1;min-width:0}#cdev2 .evl small{display:block;color:var(--mut);font-size:11px;font-weight:700}
 #cdev2 .evl span{padding:6px 10px;border-radius:10px;background:#ff4d6d22;border:1px solid #ff4d6d66;color:#ff8fa8;font-size:11px;font-weight:800;cursor:pointer}
 @media (max-width:360px){.evk{padding:10px 12px;gap:10px}.evk>i{width:42px;height:42px;font-size:23px}.evk b{font-size:14.5px}.evk u{font-size:12.5px;padding:6px 8px}.cdt span{font-size:8.5px}}
-</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>window.TG_BUILD="2.0 · 18.12 15:21"</script><style id="fit">/* ===== FIT: адаптация под Telegram Mini App ===== */
+</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>window.TG_BUILD="2.0 · 18.12 18:22"</script><style id="fit">/* ===== FIT: адаптация под Telegram Mini App ===== */
 :root{
  --st:max(env(safe-area-inset-top,0px),var(--tgst,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));
  --sb:max(env(safe-area-inset-bottom,0px),var(--tgsb,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));
@@ -1454,7 +1454,7 @@ var DD={
  tasks:{t:'Задания дня',bg:'linear-gradient(160deg,#0fb98a,#0a4f5a)',h:'2 из 3 выполнено',p:'Выполни все три задания и забери награду.',rows:[['✅','Поставь 10 пикселей','выполнено','+100 ★'],['✅','Открой адвент','выполнено','+100 ★'],['⏳','Крутани рулетку','0/1','+100 ★']],cta:'Забрать 300 ★'},
  advent:{t:'Адвент',bg:'radial-gradient(120% 70% at 50% 15%,#1d4bd6,#141a5c 55%,#070a24)',special:'advent'},
  rate:{t:'Рейтинг',bg:'radial-gradient(120% 70% at 50% 10%,#16406a,#0c1a3c 55%,#050a1c)',special:'rate'},
- box:{t:'Бокс',bg:'radial-gradient(120% 70% at 50% 25%,#4a1d8e,#1a0a3a 55%,#070312)',special:'box'},
+ box:{t:'Бокс',bg:'radial-gradient(120% 70% at 50% 25%,#0f5a6e,#0a2540 55%,#040b1a)',special:'box'},
  invite:{t:'Друзья',bg:'radial-gradient(120% 70% at 50% 20%,#1f5fd6,#0b1f4a 55%,#050b1c)',special:'invite'},
  promo:{t:'Промокод',bg:'radial-gradient(120% 70% at 50% 25%,#0f5a6e,#0a2540 55%,#040b1a)',special:'promo'},
  coder:{t:'Coder',bg:'radial-gradient(120% 70% at 50% 25%,#0d3a4a,#071a2a 55%,#02070e)',special:'coder'},
@@ -2147,7 +2147,7 @@ function drawCase(c,cx,cy,S,t,ok,rc){c.save();c.translate(cx,cy);var sh=(t%2.6)<
   c.restore()}
 DRAW.box=function(c,w,h,t,big){var tp=big?(window.RLTOP||90):0,ah=h-tp,cx=w/2,cy=big?tp+ah*.6:h*.42,S=big?Math.min(w*.34,ah*.48):Math.min(w,h)*.42;
   var st=big?boxState(t):{spin:null},ok=0,rc=null;if(st.spin){var dt=t-st.spin.t;ok=dt>4.8?Math.min(1,(dt-4.8)/.6):0;rc=RAR[BOXP[st.spin.win][3]][0]}
-  var gl=c.createRadialGradient(cx,cy,0,cx,cy,S*1.4);gl.addColorStop(0,(rc||'#8b7bff')+'55');gl.addColorStop(1,'#8b7bff00');c.fillStyle=gl;c.fillRect(0,0,w,h);
+  var gl=c.createRadialGradient(cx,cy,0,cx,cy,S*1.4);var g0=big?'#36f7c8':'#8b7bff';gl.addColorStop(0,(rc||g0)+'55');gl.addColorStop(1,g0+'00');c.fillStyle=gl;c.fillRect(0,0,w,h);
   for(var i=0;i<(big?10:5);i++){var tw=(Math.sin(t*3+i*1.7)+1)/2;c.globalAlpha=tw;c.fillStyle='#fff';star4(c,cx+Math.cos(i*1.9)*S*.9,cy+Math.sin(i*2.7)*S*.6-S*.2,1.5+tw*(big?4:3))}c.globalAlpha=1;
   drawCase(c,cx,cy,S,t+(big?0:.7),ok,rc);
   if(ok>0){var P=BOXP[st.spin.win];emoji(c,P[0],cx,cy-S*.55-ok*S*.35,S*.55*(.5+ok*.5),0);
@@ -2962,12 +2962,13 @@ DRAW.sup=function(c,w,h,t,big){var cx=w*.8,cy=h*.55,R=Math.min(w*.13,h*.34);
   };
   // бокс
   LIVE.box = function(){
-    if (LIVE.boxBusy) return; var st = boxState(now()); if (st.spin && now() < st.spin.t + 5) return;
-    LIVE.boxBusy = 1;
-    api("/box/open").then(function(d){
+    if (LIVE.boxBusy && Date.now() - LIVE.boxBusy < 20000) return; var st = boxState(now()); if (st.spin && now() < st.spin.t + 5) return;
+    LIVE.boxBusy = Date.now(); var slow = setTimeout(function(){ if (LIVE.boxBusy) say("🎁", "Открываю бокс…", "Сервер отвечает дольше обычного"); }, 4000);
+    api("/box/open").then(function(d){ clearTimeout(slow); if (!LIVE.boxBusy) { LIVE.syncBal(d.stars); return; }
       LIVE.boxBusy = 0; boxOpen(now(), d.win); if (typeof d.pxb === "number") setTimeout(function(){ LIVE.pxb = d.pxb; }, 5300);
       setTimeout(function(){ LIVE.syncBal(d.stars); }, 5600);
-    }).catch(function(e){ LIVE.boxBusy = 0; say("🎁", e.status === 409 ? "Не хватает звёзд" : "Бокс не открылся", e.status === 409 ? "Нужно 1 000 ★" : "Попробуй ещё раз"); });
+    }).catch(function(e){ clearTimeout(slow); LIVE.boxBusy = 0; say("🎁", e.status === 409 ? "Не хватает звёзд" : e.status === 503 ? "Игра на паузе" : "Бокс не открылся", e.status === 409 ? "Нужно " + fmt((e.data && e.data.cost) || 1000) + " ★" : "Попробуй ещё раз"); });
+    setTimeout(function(){ if (LIVE.boxBusy && Date.now() - LIVE.boxBusy >= 20000) LIVE.boxBusy = 0; }, 20500); // сеть зависла — кнопка снова работает
   };
   // рулетка: призы как на сервере
   function wheelSet(w){
@@ -2981,9 +2982,9 @@ DRAW.sup=function(c,w,h,t,big){var cx=w*.8,cy=h*.55,R=Math.min(w*.13,h*.34);
   }
   api("/wheel").then(wheelSet).catch(function(){});
   LIVE.spin = function(){
-    if (!LIVE.wheel || now() < RL.busy || LIVE.spinBusy) return;
+    if (!LIVE.wheel || now() < RL.busy || (LIVE.spinBusy && Date.now() - LIVE.spinBusy < 20000)) return;
     if (!LIVE.wheel.on) { say("🎡", "Рулетка выключена", ""); return; }
-    LIVE.spinBusy = 1; hap(1);
+    LIVE.spinBusy = Date.now(); hap(1);
     var W0 = LIVE.wheel;
     api("/wheel/spin", {pay: !(W0.free || W0.spins > 0)}).then(function(d){
       // анимация считает крутку по состоянию ДО прокрутки: бесплатная или из запаса — звёзды не списываем
@@ -3266,8 +3267,8 @@ LIVE.paintMe = function(){ var b = LIVE.myBadges || [], dev = LIVE.isDev(b);
     body = body || {}; body.token = token;
     return api("/admin/" + path, body).then(function(d){ if (/^events/.test(path)) { var p = document.querySelector("#cdev2"); setTimeout(function(){ api("/online").then(function(o){ LIVE.evSet((o.events.active || []).concat(o.events.soon || [])); if (window.__evAdmin) window.__evAdmin(); }); }, 300); } return d; })
       .catch(function(e){ var PRE = {"bad code": "Код: минимум 3 буквы или цифры", "exists": "Такой промокод уже есть", "empty": "Добавь награду: звёзды, крутки, очки или подарок", "bad number": "Проверь числа", "bad gift": "Подарков можно от 0 до 5", "bad max": "Проверь лимит активаций", "no code": "Промокод не найден"}; if (/^promo/.test(path) && PRE[e.message]) { say("🎟", PRE[e.message], ""); throw e; } if ((path === "broadcast" && e.message === "busy") || (path === "news/add" && e.message === "full")) throw e; var det = e.data && e.data.detail ? String(e.data.detail) : "";
-        say("⚠️", e.message === "overlap" ? "Такой ивент уже идёт или запланирован" : e.message === "bad file" ? "Файл не похож на бэкап Telegyou" : /^backup\/send/.test(path) && (e.status === 500 || e.status === 502) ? "Бот не смог отправить файл владельцу" : /^backup/.test(path) && e.status >= 500 ? "Бэкап не сохранился" : e.status === 401 ? "Coder: войди заново" : e.status >= 500 ? "Сервер не ответил" : "Coder: ошибка " + e.message,
-          det ? (/Supabase 413|too large|payload/i.test(det) ? "База не приняла такой большой файл" : /Supabase|fetch failed|timeout|ECONN/i.test(det) ? "База не ответила — попробуй ещё раз через минуту" : det) : (e.status === 401 ? "Сессия истекла" : "")); throw e; });
+        say("⚠️", e.message === "overlap" ? "Такой ивент уже идёт или запланирован" : e.message === "bad file" ? "Файл не похож на бэкап Telegyou" : /^backup\/send/.test(path) && (e.status === 500 || e.status === 502) ? "Бот не смог отправить файл владельцу" : /^backup/.test(path) && e.status >= 500 ? "Бэкап не сохранился" : e.status === 413 ? "Файл слишком большой для хостинга" : e.status === 401 ? "Coder: войди заново" : e.status >= 500 ? "Сервер не ответил" : "Coder: ошибка " + e.message,
+          det ? (/Supabase 413|too large|payload/i.test(det) ? "База не приняла такой большой файл" : /копия/.test(det) ? det : /timeout|aborted/i.test(det) ? "База долго записывала — нажми ещё раз, данные не потеряны" : /Supabase 40[13]|permission|row-level|RLS/i.test(det) ? "Нет прав на запись: в SUPABASE_KEY нужен ключ service_role / sb_secret" : /Supabase|fetch failed|ECONN/i.test(det) ? "База не ответила: " + det.slice(0, 90) : det) : (e.status === 401 ? "Сессия истекла" : "")); throw e; });
   };
   LIVE.adminStats = function(){
     LIVE.adminCall("stats").then(function(d){
@@ -3311,7 +3312,10 @@ LIVE.paintMe = function(){ var b = LIVE.myBadges || [], dev = LIVE.isDev(b);
       LIVE.adminCall("backup/send", {slot: slot}).then(function(){ say("📤", "Бэкап отправлен владельцу", "Файл уже в чате с ботом"); hap(1); el.textContent = t; }).catch(function(){ el.textContent = t; }); }
     document.getElementById("bksend").onclick = function(){ send("now", this); };
     P.querySelectorAll("[data-tg]").forEach(function(x){ x.onclick = function(){ send(+x.dataset.tg, x); }; });
-    var up = null, fi = document.getElementById("bkfile");
+    var up = null, upText = "", fi = document.getElementById("bkfile");
+    // сжимаем файл перед отправкой (gzip) — в 5–10 раз меньше, хостинг и база принимают быстрее
+    function gzB64(str){ if (!window.CompressionStream) return Promise.resolve(null);
+      try { return new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer().then(function(b){ var u = new Uint8Array(b), o = "", CH = 0x8000; for (var i = 0; i < u.length; i += CH) o += String.fromCharCode.apply(null, u.subarray(i, i + CH)); return btoa(o); }).catch(function(){ return null; }); } catch(e){ return Promise.resolve(null); } }
     document.getElementById("bkup").onclick = function(){ fi.value = ""; fi.click(); };
     fi.onchange = function(){
       var f = fi.files && fi.files[0], box = document.getElementById("bkupl"); if (!f) return;
@@ -3319,13 +3323,14 @@ LIVE.paintMe = function(){ var b = LIVE.myBadges || [], dev = LIVE.isDev(b);
       var rd = new FileReader(); rd.onload = function(){
         var d; try { d = JSON.parse(rd.result); } catch(e){ say("📥", "Это не файл бэкапа", "Нужен .json из Telegyou"); return; }
         if (!d || typeof d.board !== "string" || d.board.length !== 250000 || !d.users) { say("📥", "Это не файл бэкапа Telegyou", "Нет поля или игроков"); return; }
-        up = d; var n = Object.keys(d.users).length, at = (d.backupMeta && d.backupMeta.at) || d.saved || 0, st = 0; for (var k in d.users) st += +d.users[k].stars || 0;
+        up = d; upText = rd.result; var n = Object.keys(d.users).length, at = (d.backupMeta && d.backupMeta.at) || d.saved || 0, st = 0; for (var k in d.users) st += +d.users[k].stars || 0;
         box.innerHTML = '<div class="bki sf"><i>📥</i><div><b>' + esc(f.name) + '</b><small>👥 ' + fmtH(n) + " игроков · ⭐ " + fmtH(st) + (at ? " · " + dt(at) : "") + '</small></div><span class="rs" id="bkgo">Загрузить</span></div>';
         var g = document.getElementById("bkgo"), arm = 0;
-        g.onclick = function(){ if (!arm) { arm = 1; g.classList.add("sure"); g.textContent = "Точно заменить?"; hap(0); setTimeout(function(){ arm = 0; g.classList.remove("sure"); g.textContent = "Загрузить"; }, 4000); return; }
-          g.textContent = "Загружаю…";
-          LIVE.adminCall("backup/upload", {data: up, confirm: true}).then(function(r){ up = null; say("📥", "Бэкап загружен", fmtH(r.users) + " игроков · прежние данные в копии 🛟"); hap(1); paint(r); try { LIVE.rating(); } catch(e){} })
-            .catch(function(){ g.textContent = "Загрузить"; g.classList.remove("sure"); arm = 0; }); };
+        g.onclick = function(){ if (g.dataset.busy) return; if (!arm) { arm = 1; g.classList.add("sure"); g.textContent = "Точно заменить?"; hap(0); setTimeout(function(){ arm = 0; g.classList.remove("sure"); g.textContent = "Загрузить"; }, 4000); return; }
+          g.textContent = "Загружаю…"; g.dataset.busy = "1";
+          gzB64(upText).then(function(z){ return LIVE.adminCall("backup/upload", z ? {gz: z, confirm: true} : {data: up, confirm: true}); })
+            .then(function(r){ up = null; upText = ""; say("📥", "Бэкап загружен", fmtH(r.users) + " игроков · прежние данные в копии 🛟" + (r.saved === false ? " · запись в базу повторится сама" : "")); hap(1); paint(r); try { LIVE.rating(); } catch(e){} })
+            .catch(function(){ g.textContent = "Загрузить ещё раз"; g.classList.remove("sure"); arm = 0; delete g.dataset.busy; }); };
       }; rd.readAsText(f);
     };
     P.querySelectorAll("[data-rs]").forEach(function(x){ x.onclick = function(){ var sl = +x.dataset.rs;
@@ -3796,6 +3801,7 @@ LIVE.paintMe = function(){ var b = LIVE.myBadges || [], dev = LIVE.isDev(b);
   }
 
   // ---------- Рассылка ----------
+  var CAST_DRAFT = "", CAST_T = 0;
   function cast(){
     load("cast", "📣 Рассылка");
     A("stats").then(function(d){
@@ -3805,10 +3811,14 @@ LIVE.paintMe = function(){ var b = LIVE.myBadges || [], dev = LIVE.isDev(b);
         + '<div class="cdbtn" id="cxsend">📣 Отправить ' + fmtH(d.users - d.banned) + " игрокам</div>"
         + (lc ? '<small style="color:var(--mut)">Последняя рассылка ' + ago(lc.t) + ": " + (lc.done ? "доставлено " : "идёт · отправлено ") + fmtH(lc.ok || 0) + " из " + fmtH(lc.n) + " · «" + esc(lc.text) + "»</small>" : "") + "</div>";
       var all = e.querySelector("#cxall"); all.onclick = function(){ all.querySelector(".cxt").classList.toggle("on"); hap(0); };
-      var b = e.querySelector("#cxsend"); b.onclick = function(){
-        var t = e.querySelector("#cxct").value.trim(); if (!t) { say("📣", "Напиши текст рассылки", ""); return; }
-        sure(b, function(){ A("broadcast", {text: t, confirm: true, all: all.querySelector(".cxt").classList.contains("on")}).then(function(r){ say("📣", "Рассылка запущена", "Получат " + fmtH(r.queued) + " игроков"); hap(1); cast(); }).catch(function(e){ if (e && e.message === "busy") say("📣", "Прошлая рассылка ещё идёт", e.data && e.data.left ? "Осталось отправить " + fmtH(e.data.left) : ""); }); });
-      };
+      var b = e.querySelector("#cxsend"), ta = e.querySelector("#cxct"); if (CAST_DRAFT) ta.value = CAST_DRAFT; ta.oninput = function(){ CAST_DRAFT = ta.value; };
+      press(b, function(){
+        var t = ta.value.trim(); if (!t) { say("📣", "Напиши текст рассылки", ""); return; } if (b.dataset.busy) return;
+        sure(b, function(){ b.dataset.busy = "1"; b.textContent = "Отправляю…";
+          A("broadcast", {text: t, confirm: true, all: all.querySelector(".cxt").classList.contains("on")}).then(function(r){ CAST_DRAFT = ""; say("📣", "Рассылка запущена", "Получат " + fmtH(r.queued) + " игроков · прогресс ниже"); hap(1); cast(); })
+            .catch(function(er){ delete b.dataset.busy; b.textContent = "📣 Отправить ещё раз"; if (er && er.message === "busy") say("📣", "Прошлая рассылка ещё идёт", er.data && er.data.left ? "Осталось отправить " + fmtH(er.data.left) : ""); }); });
+      });
+      clearTimeout(CAST_T); if (lc && !lc.done && P("cast")) CAST_T = setTimeout(function(){ var sec = document.getElementById("cdx_cast"); if (sec && sec.offsetParent && document.activeElement !== ta) cast(); }, 4000); // прогресс обновляется сам
     }).catch(function(){});
   }
 
